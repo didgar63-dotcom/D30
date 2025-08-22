@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Appliance AI Backend</title>
+    <style>
+      :root{ --purple:#C7A0FF; --purple-dark:#A874FF; }
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#FAF7FF; color:#222; }
+      .card { max-width:860px; margin:40px auto; background:#fff; border:1px solid #eee; border-radius:16px; padding:24px; }
+      h1 { margin-top:0; color:#6B4EFF; }
+      code { background:#F2EDFF; padding:2px 6px; border-radius:8px; }
+      .ok { color:#0A7B35; font-weight:700 }
+      .warn { color:#C43C00; font-weight:700 }
+      .btn { display:inline-block; padding:10px 14px; background:var(--purple); color:#fff; border-radius:12px; text-decoration:none; }
+      .api { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin: 16px 0; }
+      .tile { border:1px solid #eee; border-radius:12px; padding:12px; background:#fff; }
+      @media (max-width: 700px){ .api{ grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Appliance AI Backend</h1>
+      <p>بک‌اند روی ورسل فعال است. از مسیرهای زیر با متد <b>POST</b> استفاده کنید:</p>
+      <div class="api">
+        <div class="tile"><code>/api/diagnose</code><br/>تشخیص اولیه</div>
+        <div class="tile"><code>/api/price-estimate</code><br/>برآورد قیمت + اجرت</div>
+        <div class="tile"><code>/api/diagnose-image</code><br/>تصویر (data URL)</div>
+        <div class="tile"><code>/api/diagnose-audio</code><br/>صوت (data URL)</div>
+      </div>
+      <p><a class="btn" href="#" id="probe">تست سریع</a> <span id="status"></span></p>
+      <script>
+        async function probe() {
+          const res = await fetch('/api/diagnose', { method:'GET' });
+          const el = document.getElementById('status');
+          if (res.status === 405 || res.status === 400) {
+            el.textContent = 'API پیدا شد (GET مجاز نیست). همه‌چیز اوکی است.';
+            el.className='ok';
+          } else if (res.status === 404) {
+            el.textContent = 'مسیر /api/diagnose یافت نشد. لطفاً ساختار پوشه api/ را بررسی کنید.';
+            el.className='warn';
+          } else {
+            el.textContent = 'پاسخ: ' + res.status;
+            el.className='warn';
+          }
+        }
+        document.getElementById('probe').addEventListener('click', (e)=>{ e.preventDefault(); probe(); });
+      </script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "appliance-ai-backend",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Minimal serverless backend for Appliance AI (Vercel-ready)",
+  "scripts": {},
+  "keywords": [
+    "vercel",
+    "serverless",
+    "api"
+  ]
+}
